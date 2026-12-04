@@ -44,6 +44,25 @@ def twoSum(nums: list[int], target: int) -> list[int]:
                 res.append(x)
                 return res
 
-ans = twoSum(nums3, target3)
+# Need sorted array for this to work | two pointer solution
+def twoSumImproved(nums: list[int], target: int) -> list[int]:
+    res = []
+    left = 0
+    right = len(nums) - 1
+    while left < right:
+        current_sum = nums[left] + nums[right]
+        if current_sum == target:
+            res.append(left)
+            res.append(right)
+            return res
+        if current_sum < target:
+            left += 1
+        else:
+            right -= 1
+        
+    
+    
+ans = twoSum(nums, target)
+ans2 = twoSumImproved(nums, target)
 
-print(ans)
+print(ans2)
